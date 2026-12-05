@@ -4,164 +4,259 @@
 \section{Why are intelligent systems important: where to look for a definition and measurement of intelligence}
 
 \begin{flushleft}
-    With the rise of AI in recent years, we've seen it take over industry as a whole as well as excelling in a variety of fields like Computer Science and Mathematics. Still, most models are still very much contrived to a specific domain, and while they proof to be particularly useful, they are still data hungry and data drift makes it necessary to keep updating them, as they lack autonomy and dynamic adaptation. As such, we need a way to define and measure intelligence, to hopefully develop more flexible AI systems.
+    With the rise of AI in recent years, we've seen it take over industry as a whole as well as excelling in a variety of fields like Computer Science and Mathematics. Still, most models are still very much contrived to a specific domain, and while they prove to be particularly useful, they are still data hungry and data drift makes it necessary to keep updating them, as they lack autonomy and dynamic adaptation. As such, we need a way to define and measure intelligence, to hopefully develop more flexible AI systems.
 \end{flushleft}
 
-
 \begin{flushleft}
-    \textit{On the measure of intelligence}\cite{cholletMeasureIntelligence2019} is a 2019 paper that aims to give an actionable definition of intelligence and proposing a new benchmark for AI. We will discuss the purpose and implications of this definition and how the benchmark has evolved since the inception of this paper.
+    \textit{On the measure of intelligence}\cite{cholletMeasureIntelligence2019} is a 2019 paper that aims to give an actionable definition of intelligence and to propose a new benchmark for AI. We will discuss the purpose and implications of this definition and how the benchmark has evolved since the inception of this paper.
 \end{flushleft}
 
 \begin{flushleft}
     Firstly, we intuitively understand what intelligence is, when someone points to a person and calls them intelligent, we know what they mean by that. But arriving at a conclusive all-encompassing definition of what exactly entails intelligence is incredibly difficult, and we will not reach a consensus on that. However, note that it was explicitly said to be an \textit{actionable} definition, meaning that the purpose of this definition is to be useful towards measuring intelligence. For this purpose, we'll take a page out of psychology: how the human mind is structured, how we assess human intelligence and how this can all be applied to create an AI benchmark.
 \end{flushleft}
 
-
 \section{Describing the human mind}\label{sec:describing-the-mind}
 
 \subsection{Early interpretations in psychology: polar views}\label{sec:polar-views}
 
-    \begin{flushleft}
-        Since the inception of psychology, there have been two opposing views that describe the human mind\cite{spelkeCoreKnowledge2007}: a relatively static assembly of modules developed through evolution and a blanks slate that turns experience into knowledge and skills. 
-    \end{flushleft}
+\begin{flushleft}
+    Since the inception of psychology, there have been two opposing views that describe the human mind\cite{spelkeCoreKnowledge2007}: a relatively static assembly of modules developed through evolution and a blank slate that turns experience into knowledge and skills.
+\end{flushleft}
 
-    \begin{flushleft}
-        The first point of view, rooted in evolutionary psychology, strongly influenced the work of early AI researchers, which viewed intelligence as static programs, relying on logical operators and database-like memory. Even know, we see AI being reduced to task performers\cite{cholletMeasureIntelligence2019}. 
-    \end{flushleft}
+\begin{flushleft}
+    The first point of view, rooted in evolutionary psychology, strongly influenced the work of early AI researchers, which viewed intelligence as static programs, relying on logical operators and database-like memory. Even now, we see AI being reduced to task performers\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
-    \begin{flushleft}
-        Contrasting with evolutionary psychology, we have the Locke's \textit{Tabula Rasa}, a vision of the mind as a blank slate that turns experience into skills. One might come up with the metaphor of the random initialization of a Neural Network as the blank slate which learns from training data. However, we would be ignoring the surrounding context, that being the work put by the engineers carefully designing the architecture and metrics to tackle the task, essentially enclosing the domain. Again, we would be falling in the same pitfalls as those early AI researchers\cite{cholletMeasureIntelligence2019}.
-    \end{flushleft}
+\begin{flushleft}
+    Contrasting with evolutionary psychology, we have Locke's \textit{Tabula Rasa}, a vision of the mind as a blank slate that turns experience into skills. One might come up with the metaphor of the random initialization of a Neural Network as the blank slate which learns from training data. However, we would be ignoring the surrounding context, that being the work put by the engineers carefully designing the architecture and metrics to tackle the task, essentially enclosing the domain. Again, we would be falling into the same pitfalls as those early AI researchers\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
+\begin{flushleft}
+    In reality, developmental psychology shows us that none of these views precisely describe the mind. We do have some "hard-coded programs", so-called cognitive priors, which we will return to in Section~\ref{sec:priors}, but we still acquire most skills and knowledge through our lifetime. And yet, we are not a blank slate capable of learning anything through experience. Ultimately, what makes us intelligent are not those skills nor knowledge, but the process by which we acquire them and are able to adapt to unseen situations\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
-    \begin{flushleft}
-        In reality, developmental psychology show us that none of these views precisely describe the mind. We do have some "hard-coded programs", so-called cognitive priors, which we will return to in Section~\ref{sec:priors}, but we still acquire most skills and knowledge through our lifetime. And yet, we are not a blank slate capable of learning anything through experience. Ultimately, what makes us intelligent are not those skills nor knowledge, but the process by which we acquire them and are able to adapt to unseen situations\cite{cholletMeasureIntelligence2019}.
-    \end{flushleft}
+\subsection{What is generalization?}\label{sec:generalization}
 
-    \subsection{What is generalization?}\label{sec:generalization}
+\begin{flushleft}
+    We intuitively think of generalization as the ability to tackle an unseen situation, an intrinsically human characterization, as we draw on previous experience and hard-coded knowledge. To clarify what "adapt to unseen situations" exactly means, we need to distinguish between two types of generalization\cite{cholletMeasureIntelligence2019}:
+\end{flushleft}
 
-        \begin{flushleft}
-            We intuitively think of generalization as the ability to tackle an unseen situation, an intrinsically human characterization, as we draw out previous experience and hard-coded knowledge. To clarify what "adapt to unseen situations" exactly means, we need to distinguish between two types of generilization\cite{cholletMeasureIntelligence2019}:
-        \end{flushleft}
-        
-        \begin{itemize}
-            \item System-centric generalization: this is the ability of a system to handle situations it hasn't experienced before.
-            \item Developer-aware generalization: this is the ability of a system to handle situations it nor the developer have experienced before. The important distinction, is that this accounts for prior knowledge from the developer.
-        \end{itemize}
+\begin{itemize}
+    \item System-centric generalization: this is the ability of a system to handle situations it hasn't experienced before.
+    \item Developer-aware generalization: this is the ability of a system to handle situations that neither it nor the developer has experienced before. The important distinction is that this accounts for prior knowledge from the developer.
+\end{itemize}
 
-        \begin{flushleft}
-            We also need to define various degrees of generalization\cite{cholletMeasureIntelligence2019}:
-        \end{flushleft}
+\begin{flushleft}
+    We also need to define various degrees of generalization\cite{cholletMeasureIntelligence2019}:
+\end{flushleft}
 
-        \begin{itemize}
-            \item Local generalization, or "robustness": this is the ability of a system to handle new points from a known distribution, for a single task or a well-scoped set of known tasks. For example, an image classifier trained on thousands of photos of cats and dogs doesn't have much trouble distinguishing one from the other, even in photos it has never seen; but it will fail miserably at differentiating numbers: it only handles new points from the distribution it was trained on.
-            \item Broad generalization, or "flexibility": this is the ability of a system to handle a broad category of tasks and environments without further human intervention, including those not foreseen by the developers. This is currently the goal we are trying to achieve, the golden standard for AI systems. For example, a robot that walks into a kitchen it has never seen and brews a coffee — the Wozniak test\cite{wozniakThreeMinutesSteve2007}. As of 2026, the best robots can tidy up an unfamiliar kitchen or remember which drawer held your medication\cite{huhHomeBodyHumanoid2026}, but none have passed the test.
-            \item Extreme generalization: this is the ability of a system to handle entirely new tasks that only share abstract commonalities with previously encountered situations. This is the degree of generalization that characterizes humans to adapt to new situations, what we might call "human-centric extreme generalization", or "generality" \cite{cholletMeasureIntelligence2019}. For example, humans and other intelligent species are the only example we have: someone is presented with a random puzzle, with never seen before rules, and they figure it out.
-        \end{itemize}
+\begin{itemize}
+    \item Local generalization, or "robustness": this is the ability of a system to handle new points from a known distribution, for a single task or a well-scoped set of known tasks. For example, an image classifier trained on thousands of photos of cats and dogs doesn't have much trouble distinguishing one from the other, even in photos it has never seen; but it will fail miserably at differentiating numbers: it only handles new points from the distribution it was trained on.
+    \item Broad generalization, or "flexibility": this is the ability of a system to handle a broad category of tasks and environments without further human intervention, including those not foreseen by the developers. This is currently the goal we are trying to achieve, the gold standard for AI systems. For example, a robot that walks into a kitchen it has never seen and brews a coffee — the Wozniak test\cite{wozniakThreeMinutesSteve2007}. As of 2026, the best robots can tidy up an unfamiliar kitchen or remember which drawer held your medication\cite{huhHomeBodyHumanoid2026}, but none have passed the test.
+    \item Extreme generalization: this is the ability of a system to handle entirely new tasks that only share abstract commonalities with previously encountered situations. This is the degree of generalization that characterizes the human ability to adapt to new situations, what we might call "human-centric extreme generalization", or "generality"\cite{cholletMeasureIntelligence2019}. For example, humans and other intelligent species are the only example we have: someone is presented with a random puzzle, with never seen before rules, and they figure it out.
+\end{itemize}
 
-        \begin{flushleft}
-            Additionally, we could theoretically include one more degree: universality, which would extend beyond the scope of tasks relevant to humans, to any task that could be practically tackled within our universe. However, we'll see in Section~\ref{sec:how-general} why this ultimately will not be taken into account.
-        \end{flushleft}
-    
-    \subsection{The structure of the mind: a hierarchy}
+\begin{flushleft}
+    Additionally, we could theoretically include one more degree: universality, which would extend beyond the scope of tasks relevant to humans, to any task that could be practically tackled within our universe. However, we'll see in Section~\ref{sec:how-general} why this will ultimately not be taken into account.
+\end{flushleft}
 
-        \begin{flushleft}
-            The degrees of generalization we just went over line up remarkably well with the way psychology describes the human mind. The leading theories on the structure of human intelligence (CHC\cite{mcgrewCattellHornCarrollTheoryCognitive2005}, g-VPR)\cite{johnsonStructureHumanIntelligence2005} organize cognitive abilities in a hierarchical fashion\cite{cholletMeasureIntelligence2019}.
-        \end{flushleft}
+\subsection{The structure of the mind: a hierarchy}
 
-        \begin{flushleft}
-            General intelligence, also referred to as g factor, sits at the very top; underneath it, we find a middle layer of broad cognitive abilities; and at the bottom lie the narrow, task-specific skills that you can actually easily measure through a test. On the other hand, broad abilities are notoriously difficult to measure in the field of psychometrics, even so, it is of utmost important to tackle this if we want to achieve our goal of creating flexible AIs. 
-        \end{flushleft}
+\begin{flushleft}
+    The degrees of generalization we just went over line up remarkably well with the way psychology describes the human mind. The leading theories on the structure of human intelligence (CHC\cite{mcgrewCattellHornCarrollTheoryCognitive2005}, g-VPR)\cite{johnsonStructureHumanIntelligence2005} organize cognitive abilities in a hierarchical fashion\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
-        \begin{flushleft}
-            To make this concrete: knowing the rules of chess, or being unbeatable at one particular video game, is a narrow skill at the bottom of the pyramid. Working memory or processing speed are broad abilities in the middle, the kind that transfer across many tasks. And the g factor at the top is what correlates with all of it — the general mental agility we informally call "being smart".
-        \end{flushleft}
+\begin{flushleft}
+    General intelligence, also referred to as g factor, sits at the very top; underneath it, we find a middle layer of broad cognitive abilities; and at the bottom lie the narrow, task-specific skills that you can actually easily measure through a test. On the other hand, broad abilities are notoriously difficult to measure in the field of psychometrics. Even so, it is of utmost importance to tackle this if we want to achieve our goal of creating flexible AIs.
+\end{flushleft}
 
-        \begin{flushleft}
-            Which brings us back to the degrees of generalization we defined in Section~\ref{sec:generalization}: the cat-and-dog classifier from earlier sits at the very bottom of this pyramid, alongside any system that only handles points from a known distribution. Broad generalization corresponds to the middle layer, and generality to the g factor at the top.
-        \end{flushleft}
+\begin{flushleft}
+    To make this concrete: knowing the rules of chess, or being unbeatable at one particular video game, is a narrow skill at the bottom of the pyramid. Working memory or processing speed are broad abilities in the middle, the kind that transfer across many tasks. And the g factor at the top is what correlates with all of it — the general mental agility we informally call "being smart".
+\end{flushleft}
 
-    % Separating the innate from the acquired: insights from developmental psychology
-    % human cognitive priors are intelligence, anthropocentric
+\begin{flushleft}
+    Which brings us back to the degrees of generalization we defined in Section~\ref{sec:generalization}: the cat-and-dog classifier from earlier sits at the very bottom of this pyramid, alongside any system that only handles points from a known distribution. Broad generalization corresponds to the middle layer, and generality to the g factor at the top.
+\end{flushleft}
 
-    \subsection{The structure of the mind: innate cognitive priors}\label{sec:priors}
-        \begin{flushleft}
-            Recall the two opposing views of how the mind is described in Section~\ref{sec:polar-views}. All this time we've been mentioning experience and priors in tandem, as we do not purely learn from experience, we are not simply a \textit{Tabula Rasa}. Simply put, we come with some hard-coded programs by default. And this should come as no surprise, since to learn anything from data, you must first make assumptions about that data\cite{wolpertNoFreeLunch1997}. These are the so-called cognitive priors, which come in different forms\cite{cholletMeasureIntelligence2019}:
-        \end{flushleft}
+% Separating the innate from the acquired: insights from developmental psychology
+% human cognitive priors are intelligence, anthropocentric
 
-        \begin{itemize}
-            \item Low-level priors about the structure of our own bodies and senses, such as reflexes.
-            \item Meta-learning priors that govern how we learn, like the assumption that the world follows a modular, hierarchical structure.
-            \item High-level knowledge priors about the objects and phenomena around us, such as the notion of what counts as an object, our orientation in 2D and 3D spaces, goal-directedness, or an innate intuition for natural numbers\cite{spelkeCoreKnowledge2007}.
-        \end{itemize}
+\subsection{The structure of the mind: innate cognitive priors}\label{sec:priors}
 
-        \begin{flushleft}
-            Of the three, meta-learning priors are the most important if we wish to properly characterize intelligence, rather, these priors are intelligence \cite{cholletMeasureIntelligence2019}, the very essence that makes us intelligent beings.
-            [...]
-   
-        \end{flushleft}
+\begin{flushleft}
+    Recall the two opposing views of how the mind is described in Section~\ref{sec:polar-views}. All this time we've been mentioning experience and priors in tandem, as we do not purely learn from experience; we are not simply a \textit{Tabula Rasa}. Simply put, we come with some hard-coded programs by default. And this should come as no surprise, since to learn anything from data, you must first make assumptions about that data\cite{wolpertNoFreeLunch1997}. These are the so-called cognitive priors, which come in different forms\cite{cholletMeasureIntelligence2019}:
+\end{flushleft}
 
-    % The meaning of generality: grounding the g factor !!
-    % multidimensional, hierarchichal, g factor on top
-    % universal intelligence, anthropocentric view
-    % physical fitness comparison
-    % intelligence is a spectrum
+\begin{itemize}
+    \item Low-level priors about the structure of our own bodies and senses, such as reflexes.
+    \item Meta-learning priors that govern how we learn, like the assumption that the world follows a modular, hierarchical structure.
+    \item High-level knowledge priors about the objects and phenomena around us, such as the notion of what counts as an object, our orientation in 2D and 3D spaces, goal-directedness, or an innate intuition for natural numbers\cite{spelkeCoreKnowledge2007}.
+\end{itemize}
 
-    \subsection{How general is human intelligence?}\label{sec:how-general}
+\begin{flushleft}
+    Of the three, meta-learning priors are the most important if our aim is to properly characterize intelligence. Rather, these priors \textit{are} intelligence\cite{cholletMeasureIntelligence2019}, the very essence that makes us intelligent beings, and therefore, must be accounted for when evaluating a human-like form of intelligence. In other words, when comparing an intelligent system to humans, not having these priors would leave the system at a critical disadvantage. Conversely, bloating a system with task-specific knowledge would also make for an unfair comparison to humans.
+\end{flushleft}
 
-        % WHY ANTHROPOCENTRIC?
-        If there is such a thing as universal intelligence where human intelligence is just an application of it, then reverse engineering human intelligence would be the shortest path. If otherwise human intelligence is an broad ability centered around human tasks but not much else, means that AI in fundamentally anthropocentric.
-        
-        % ANALOGY
-        See for example an analogy with physical fitness. One might take a broad battery of tests to tell that a person is fit, since what defines fitness is a constellation of different factors. But one could not expect a very fit person to handle all sorts of tasks (like surviving deep sea) nor can we be expected to solve every conceivable cognitive task, not even to conceive them. And yet we showcase a remarkable ability to conquer different environments, and thus we might denote our physical and cognitive abilities as general, but in a limited sense. More importantly, both were optimized for adaptability, which is the ultimate goal. Both are multi faceted concepts that can be modeled hierarchichally with a general factor on top
+% The meaning of generality: grounding the g factor !!
+% multidimensional, hierarchichal, g factor on top
+% universal intelligence, anthropocentric view
+% physical fitness comparison
+% intelligence is a spectrum
 
-        % EXAMPLES
-        Some examples of our limited generality. good: some NP-hard problems of small size with some overlap with evolutionary familiar tasks
-        bad: large problems with little overlap with evolutionary tasks, dimensional biaas
+\subsection{The anthropocentric pursuit}
 
-        % SPECTRUM
-        General intelligence is not binary, but an spectrum based on: on a selected scope of application, efficiency of how you translate priors and experience into skills over the scope and the degree of generalization achieved + value of the scope (subjective)
+\begin{flushleft}
+    Let's recall the last theoretical degree of generalization, universality, mentioned in Section~\ref{sec:generalization}. The g factor sits at the very top of the cognitive pyramid, but is it really the top in an absolute sense, or just a broad ability centered around human tasks? This question is highly relevant when it comes to AI. If there is such a thing as universal intelligence, and human intelligence is just an application of it, then that universal algorithm should be the end goal of our field, and reverse engineering human intelligence would be the shortest path to it. If instead human intelligence is a broad ability centered around human tasks but not much else, then AI is an open-ended, fundamentally anthropocentric pursuit, tied to a specific scope of applicability\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
-        % CONLUSION OR STH
-        Towards the goal of making AI getting closer to general intelligence, we should thus focus on defining, measuring, and then develop a human-like form of intelligence since human-relevant task are the only we can meaningfully conceive and assess. An anthropocentric frame is necessary.
+\begin{flushleft}
+    On that note, the way we denote things as intelligent, although it may be intuitive to know what we're talking about, is incredibly difficult to formally define, as stated before. And since we judge intelligence from our human point of view, our tests and notions have an anthropocentric bias. After all, humans are the clearest example of intelligence, and the one we can best analyze. Intelligence tests, by construction, only encompass tasks humans can perform, since including tasks that we couldn't perform would be pointless. We also only reluctantly open up to the possibility that systems different from ourselves may be intelligent, and only when they display relatable human-like behaviors: animals are said to be intelligent when they display language or tool use, while displays that are just as complex and adaptive yet not relatable, like an octopus's camouflage, pass us by entirely. The same goes for collective entities, like markets or companies, and for natural processes, like evolution: they can all be modeled as systems that achieve goals across a wide range of environments, matching our own definition of intelligence, and yet we do not categorize them as intelligent, simply because they aren't sufficiently human-like\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    [...][Perhaps talk about super intelligence, Legg \& Hutter 2007, Hernández-Orallo 2017]
+    This is all to say that no matter what, we inevitably will stumble into human intelligence to serve as reference, be it a biased viewpoint, the strongest example and as such a clear start point or a purely utilitarian viewpoint (its only worth doing human tasks) [...][has this been challenged? what about some super intelligence definition? perhaps even if we create such a thing, it still is subject to the human reference, as it is super only in the human sense]
+\end{flushleft}
+
+\subsection{The generality of human intelligence}\label{sec:how-general}
+
+\begin{flushleft}
+    To better understand how general human intelligence is, let's make an analogy with physical fitness. Much like intelligence, fitness is an intuitively understandable, informal yet useful concept, and it isn't easily reducible to a single factor like age or muscle mass: what defines it is a constellation of different factors. To measure it rigorously, we would assemble a battery of diverse tests, not unlike an IQ test, and across the results we would observe intertwining correlations corresponding to broad "physical abilities", much like cognitive abilities, with a general factor on top: a physical g factor, what we informally call fitness. But would this mean that a very fit person could handle any physical task at all? Certainly not: we are not adapted for the large majority of environments the universe offers, from the deep sea to the surface of Venus. Nor can we be expected to solve every conceivable cognitive task, not even to conceive them. And yet we showcase a remarkable ability to conquer different environments, and thus we might denote our physical abilities as general, but only in a limited sense. This is no coincidence: evolution, by necessity, optimizes for adaptability. Human cognition follows the exact same pattern. Both our minds and our bodies emerged as evolutionary solutions to specific problems in specific environments, both were optimized for adaptability, and both turn out to be useful for many more tasks than those that guided their evolution. Both are multi faceted concepts that can be modeled hierarchically with a "general" factor on top, and yet both are still highly specialized: much like human bodies are unfit for almost the entire universe by volume, the human intellect is not adapted for most conceivable tasks\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    This limited generality shows up in concrete categories of problems. We can be highly efficient at solving NP-hard problems of small size when they present cognitive overlap with evolutionarily familiar tasks, like navigation: small instances of the Euclidean Traveling Salesman Problem are solved near-optimally, in near-linear time, using perceptual strategies. But we perform poorly, often no better than random search, for instances of very large size, or for problems with less cognitive overlap, such as certain non-Euclidean ones. Inverting the TSP goal, from finding the shortest path to finding the longest path, leaves humans performing worse than one of the simplest possible heuristics, farthest-neighbor construction. A particularly marked human bias is dimensional bias: we excel at 2D navigation and 2D shape-packing puzzles, still handle 3D cases with greatly reduced performance, and are effectively unable to handle 4D and beyond\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    Taken together, these observations suggest that general intelligence is not a binary property which a system either possesses or lacks: it is a spectrum. Pinpointing where a system falls on that spectrum is the topic of Section~\ref{sec:conclusive-definition}.
+\end{flushleft}
+
+\subsection{A conclusive definition}\label{sec:conclusive-definition}
+
+\begin{flushleft}
+    General intelligence is not a binary property which a system either possesses or lacks, but a spectrum by how efficiently it translates priors and experience into skills and the degree of generalization achieved over a scope, in addition to the value of said scope which is entirely subjective.
+\end{flushleft}
+
+\begin{flushleft}
+    So what does that spectrum look like? It's shaped by how efficiently a system translates priors and experience into skills, and by the degree of generalization it achieves over a chosen scope. And the value of the scope itself is entirely subjective.
+\end{flushleft} 
+
+\begin{flushleft}
+    As such, we can't think of our goal of creating AGI as a clear-cut well-defined property that a system either is or isn't. We must start from a target scope and thoroughly achieve a certain level of intelligence. After all, AI is unequivocably tied to
+\end{flushleft} 
+
+\begin{flushleft}
+    Towards the goal of making AI getting closer to general intelligence, since human-relevant task are the only we can meaningfully conceive and assess, we should thus focus on defining, measuring, and then develop a human-like form of intelligence. In other words, an anthropocentric frame is necessary \cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
 
 \section{Evaluating intelligence}
 
-    \begin{flushleft}
-        Our next point is how to evaluate intelligence, but before discussing how to actually do that, we'll first discuss why it is important in the first place to that our AI system is intelligent. Then, we'll take a look at how we evaluate an AI's performance at completing well-defined tasks and going deeper into what intelligence entails\cite{cholletMeasureIntelligence2019}.
-    \end{flushleft}
+\begin{flushleft}
+    Our next point is how to evaluate intelligence, but before discussing how to actually do that, we'll take a look at how we evaluate an AI's performance at completing well-defined specific tasks (what we refer to as robustness) and then go deeper into what intelligence entails\cite{cholletMeasureIntelligence2019}. [...]
+\end{flushleft}
 
-    \subsection{Narrow AI evaluation}
-        \begin{flushleft}
-            Historically, these have been some of the most succesful approaches at quantifying the performance of an AI system\cite{cholletMeasureIntelligence2019}:
-        \end{flushleft}
+% Paper: I.3.1 "Skill-based, narrow AI evaluation" (p. 7-8)
+% "There is no single, formalized way to do skill-based evaluation"
+% "Historically successful approaches include":
+%   Human review - COMMENT: too expensive
+%   White-box analysis
+%   Peer confrontation - COMMENT: player vs player (be it human or other AIs)
+%   Benchmarks
+% Benchmarks: "reproducible", "fair", "scalable", "easy to set up", "flexible"
+% "setting clear goals and adopting objective measures of performance that are shared across the research community"
+% "optimizing for a single metric or set of metrics often leads to tradeoffs"
+% COMMENT: "Benchmarks are particularly useful due to their characteristics, setting clear goals and adopting objective measure of performances that are shared across the reasearch community. However optimizing for some metrics has tradeoffs (for example, winners of Kaggle competitions are too specialized to be useful in real world deployments). A bigger problem is that the AI focuses on how to achieve the highest performance score at completing the task at hand, while putting no [conditions on how it arrives at it]"
+% "In the case of AI, the focus on achieving task-specific performance"
+% "while placing no conditions on how the system arrives at this performance"
+% "has led to systems that, despite performing the target tasks well"
+% "largely do not feature the sort of human intelligence that the field of AI set out to build."
 
-        \begin{itemize}
-            \item Human review: having actual humans judging the system's response and scoring it, though it is rarely used in practice since it is quite expensive.
-            \item White-box analysis: inspecting the implementation of the system to determine its input-output response and score it.
-            \item Peer confrontation: having the system compete against either other AIs or humans.
-            \item Benchmarks: having the system produce outputs for a “test set” of inputs (or environments) for which the desired outcome is known, and score the response.
-        \end{itemize}
+\subsection{Narrow AI evaluation}
 
-        \begin{flushleft}
-            Benchmarks have demonstrated to be particularly useful due to their characteristics: setting clear goals and adopting objective measure of performances that are shared across the research community. However, heavily optimizing for some metrics has tradeoffs. For example, winners of Kaggle competitions are too specialized to be useful in real world environments\cite{cholletMeasureIntelligence2019}.
-        \end{flushleft}
+\begin{flushleft}
+    Historically, these have been some of the most successful approaches at quantifying the performance of an AI system\cite{cholletMeasureIntelligence2019}:
+\end{flushleft}
 
-        \begin{flushleft}
-            However, as we discussed in Section~\ref{sec:describing-the-mind}, intelligence can't simply be performing well at completing some tasks, and is closer to the process of skill acquisition. 
-        \end{flushleft}
-    
-    \subsection{Measuring broad abilities and general intelligence: the psychometrics perspective}
-    what is a good test from the psychometrics pov -> ai benchmarks
-    \subsection{AI effect}
-     \subsection{Measuring the right thing: evaluating skill alone does not move us forward}
-    !!X -> Y , Y -/> X
-    enclosed domain, crystallized knowledge; priors and experience to game the system
-    only way, is to optimize for 
-    
-   
+\begin{itemize}
+    \item Human review: having actual humans judging the system's response and scoring it, though it is rarely used in practice since it is quite expensive.
+    \item White-box analysis: inspecting the implementation of the system to determine its input-output response and score it.
+    \item Peer confrontation: having the system compete against either other AIs or humans.
+    \item Benchmarks: having the system produce outputs for a “test set” of inputs (or environments) for which the desired outcome is known, and score the response.
+\end{itemize}
 
-\section{Defining intelligence: a formal synthesis}
+\begin{flushleft}
+    Benchmarks have proved to be particularly useful due to their characteristics: setting clear goals and adopting objective measures of performance that are shared across the research community. However, heavily optimizing for some metrics has tradeoffs. For example, winners of Kaggle competitions are too specialized to be useful in real world environments\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    However, as we discussed in Section~\ref{sec:describing-the-mind}, intelligence can't simply be performing well at completing some tasks; it is closer to the process of skill acquisition.
+\end{flushleft}
+
+% Paper: I.3.3 "Measuring broad abilities and general intelligence: the psychometrics perspective" (p. 13-14)
+% "fundamental notion in psychometrics": "intelligence tests evaluate broad cognitive abilities as opposed to task-specific skills"
+% "an ability is an abstract construct" "as opposed to" "a score on a specific test"
+% COMMENT: "A fundamental notion in psychometrics is that intelligence test measure a broad cognitive abilities, not skills. Importantly, an ability is an abstract concept as opposed to directly measurable like a test score."
+% COMMENT: "As such, good intelligence tests need to be a battery of tasks with the result analized with probabilistic models, as well as needing to have reliability, validity, standardization and freedom from bias."
+% "Psychometrics approaches the quantification of abilities by using broad batteries of test tasks rather than any single task"
+% "test results via probabilistic models"
+% "we assume that test-takers do not practice for intelligence tests"
+% COMMENT: reliability = "precision, low in random errors"; validity = "accuracy, as in the correctly interpreting the score (for example that 70/100 isn't actually mediocre but requires high cognitive funcition)"; standardization = "that the test be taken under the same conditions"
+% Paper: I.3.4 "Integrating AI evaluation and psychometrics" (p. 14-15)
+% "parallel to psychometrics," "field of AI in using broad batteries of test tasks"
+% "However, when it comes to assessing flexibility" "is still known in advance to the developers of any test-taking system"
+% "expected that test-taking systems will be able to practice specifically for the target tasks"
+% "task-specific built-in prior knowledge inherited from the system developers," "leverage external knowledge obtained via pre-training"
+% "still appear to be highly gameable" "still looking at skills"
+% COMMENT: "Similarly, AI benchmarks are also using a battery of benchmarks, that however are really gameable (practice that specific task, pretraining parametric knowledge etc.) In other words, they still aim at skill, a robust but not flexible system. This happens as developers already know the tests and can abstract from them."
+% "AI system developers to game human intelligence tests, because the tasks used in these tests are available to the system developers, and thus the developers can straightforwardly solve the abstract form"
+% "leverage what psychometrics can teach us about ability assessment and test design"
+% COMMENT: "same thing as stated before as to what is a good AI intelligence test but in more detail"
+% "A number of abilities being assessed by psychometric intelligence tests are crystallized abilities"
+% "should focus on abilities that enable new skill acquisition."
+% (gray, p. 16, on I.3.5 "Current trends in broad AI evaluation"): "SKIP, outdated for 2026, may be an interesting read tho."
+
+\subsection{Measuring broad abilities and general intelligence: the psychometrics perspective}
+what is a good test from the psychometrics pov -> ai benchmarks
+
+% Paper: I.3.1 "Skill-based, narrow AI evaluation" (p. 8-9): the AI effect
+% "interpreted by McCorduck as an 'AI effect'" (green: author's own note, Discussion candidate)
+% "where goalposts move every time progress in AI is made"
+% "there was a chorus of critics to say, 'that's not thinking'"
+% "When we know how a machine does something 'intelligent', it ceases to be regarded as intelligent. If I beat the world's chess champion, I'd be regarded as highly bright."
+% COMMENT: "There is a dissonance between intelligence X and the result of intelligence Y, where X produces Y but Y does not inherently mean you have X. Such is the 'AI effect', where there's no simple task to measure intelligence, which is why the goalpost is moved every time AI advances as people feel dissatisfied. A better benchmark would be some other more meta-task, which involves skill-acquisition as a skill."
+% "As humans, we can only display high skill at a specific task if we have the ability to efficiently acquire skills in general"
+% "No one is born knowing chess, or predisposed specifically for playing chess"
+% "If intelligence lies in the process of acquiring skills, then there is no task X such that skill at X demonstrates intelligence, unless X is actually a meta-task" (red)
+% "The 'AI effect' characterization is confusing the process of intelligence (such as the intelligence displayed by researchers creating a chess-playing program) with the artifact produced by this process (the resulting chess-playing program)" (red)
+% "Task-specific performance is a perfectly appropriate and effective measure of success if and only if handling the task as initially specified is the end goal of the system"
+% COMMENT: "Having said that, being very skillful at an specific task can be useful but fails at showing autonomy, dynamically adapting etc."
+% "However, it is deficient" / "show autonomy" / "creator did not plan for" / "dynamically adapt" / "without further human intervention" / "repurposed"
+% "find ways to evaluate robustness and flexibility, especially in a cross-task setting, up to generality"
+
+\subsection{AI effect}
+
+% Paper: II.1.1 "Measuring the right thing: evaluating skill alone does not move us forward" (p. 18-19)
+% COMMENT: "It's the same intelligence X -> task Y, making a solver for task Y -/> intelligence X, meaning it doesn't require intelligence."
+% COMMENT: "The moment we enclose the domain meaning, the moment we set an objective, we'll take all manners of shortcuts to achieve it, hard-coding solutions into the system using the engineers crystallized knowledge. With a system with some sense of generalization, incorporating more prior and experience serves as a way to game the system, increasing the task specific performance without having to achieve generality."
+% COMMENT: "The only way would be to somehow optimize for flexibility and generality."
+% "You can't play 20 questions with nature and win"
+% DeepBlue: "They had learned how to build a chess-playing AI, and neither this knowledge nor the AI they had built could generalize to anything other than similar board games."
+% "less obvious in 2019 is that efforts to 'solve' complex video games using modern machine learning methods still follow the same pattern."
+% "The assumption was that solving chess would require implementing these general abilities."
+% COMMENT: "Again, even if from the human perspective performing a task Y requires intelligence X, implementing a solver for task Y doesn't imply that it has intelligence X"
+% "But from the moment the objective is settled, the process of developing a solution will be prone to taking all shortcuts available to satisfy the objective of choice"
+% "optimize directly for flexibility and generality, rather than solely for performance on any specific task."
+% "Crucially, the ability to generalize is an axis that runs orthogonal to the prior/experience plane"
+% "incorporating more priors or more training data about the task can lead to greater task-specific performance without affecting generalization"
+% "both priors and experience serve as a way to 'game' any given test of skill without having to display the sort of general-purpose abilities that humans would rely on to acquire the same skill."
+% (green, p. 20, on "Current evidence"): "How about today?"
+
+\subsection{Measuring the right thing: evaluating skill alone does not move us forward}
+!!X -> Y , Y -/> X
+enclosed domain, crystallized knowledge; priors and experience to game the system
+only way, is to optimize for flexibility
+
 \section{Discussion}
 
 Follow ups on modern LLMs (foundational and agentic models)?
