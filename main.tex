@@ -44,6 +44,12 @@
 %definimos el azul celeste
 \definecolor{AzulCeleste}{RGB}{31, 130, 192}
 
+%Marca visible de borrador/reescritura: etiqueta centrada en grande entre dos l├¡neas
+\newcommand{\draftmark}[1]{%
+\noindent\rule{\textwidth}{0.5pt}
+\begin{center}{\LARGE\bfseries #1}\end{center}
+\noindent\rule{\textwidth}{0.5pt}}
+
 %Ruta en la que pondremos las imágenes para el documento
 \graphicspath{ {figures/} }
 %Redifinimos el nombre que asigna babel spanish a las tablas (cuadro) a tabla

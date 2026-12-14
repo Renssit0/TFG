@@ -133,27 +133,24 @@
 \end{flushleft}
 
 \subsection{A conclusive definition}\label{sec:conclusive-definition}
-
+[maybe rewrite]
 \begin{flushleft}
     General intelligence is not a binary property which a system either possesses or lacks, but a spectrum by how efficiently it translates priors and experience into skills and the degree of generalization achieved over a scope, in addition to the value of said scope which is entirely subjective.
 \end{flushleft}
 
 \begin{flushleft}
-    So what does that spectrum look like? It's shaped by how efficiently a system translates priors and experience into skills, and by the degree of generalization it achieves over a chosen scope. And the value of the scope itself is entirely subjective.
-\end{flushleft} 
-
-\begin{flushleft}
-    As such, we can't think of our goal of creating AGI as a clear-cut well-defined property that a system either is or isn't. We must start from a target scope and thoroughly achieve a certain level of intelligence. After all, AI is unequivocably tied to
+    As such, we can't think of our goal of creating AGI as a clear-cut well-defined property that a system either has or hasn't. We must start from a target scope and thoroughly achieve a certain level of intelligence. After all, AI is unequivocably tied to
 \end{flushleft} 
 
 \begin{flushleft}
     Towards the goal of making AI getting closer to general intelligence, since human-relevant task are the only we can meaningfully conceive and assess, we should thus focus on defining, measuring, and then develop a human-like form of intelligence. In other words, an anthropocentric frame is necessary \cite{cholletMeasureIntelligence2019}.
 \end{flushleft}
 
+\draftmark{[DRAFT]}
 \section{Evaluating intelligence}
 
 \begin{flushleft}
-    Our next point is how to evaluate intelligence, but before discussing how to actually do that, we'll take a look at how we evaluate an AI's performance at completing well-defined specific tasks (what we refer to as robustness) and then go deeper into what intelligence entails\cite{cholletMeasureIntelligence2019}. [...]
+    Our next point is how to evaluate intelligence, but before discussing how to actually do that, we'll take a look at how we evaluate an AI's performance at completing well-defined specific tasks (what we refer to as robustness). Then we'll see what psychometrics can teach us, and why evaluating skill alone doesn't move us forward\cite{cholletMeasureIntelligence2019}.
 \end{flushleft}
 
 % Paper: I.3.1 "Skill-based, narrow AI evaluation" (p. 7-8)
@@ -173,7 +170,7 @@
 % "largely do not feature the sort of human intelligence that the field of AI set out to build."
 
 \subsection{Narrow AI evaluation}
-
+[Narrow AI evaluation is brilliant, it exposes that we are going to mention how to evaluate AI (historical approaches at that) but that it's narrow,its not what are looking for. i dont wanna copy the title from the paper, will have to think of another one]
 \begin{flushleft}
     Historically, these have been some of the most successful approaches at quantifying the performance of an AI system\cite{cholletMeasureIntelligence2019}:
 \end{flushleft}
@@ -234,7 +231,12 @@ what is a good test from the psychometrics pov -> ai benchmarks
 % "However, it is deficient" / "show autonomy" / "creator did not plan for" / "dynamically adapt" / "without further human intervention" / "repurposed"
 % "find ways to evaluate robustness and flexibility, especially in a cross-task setting, up to generality"
 
-\subsection{AI effect}
+
+\subsection{Measuring the right thing: evaluating skill alone does not move us forward}
+!!X -> Y , Y -/> X
+enclosed domain, crystallized knowledge; priors and experience to game the system
+only way, is to optimize for flexibility
++ AI effect
 
 % Paper: II.1.1 "Measuring the right thing: evaluating skill alone does not move us forward" (p. 18-19)
 % COMMENT: "It's the same intelligence X -> task Y, making a solver for task Y -/> intelligence X, meaning it doesn't require intelligence."
@@ -252,10 +254,157 @@ what is a good test from the psychometrics pov -> ai benchmarks
 % "both priors and experience serve as a way to 'game' any given test of skill without having to display the sort of general-purpose abilities that humans would rely on to acquire the same skill."
 % (green, p. 20, on "Current evidence"): "How about today?"
 
-\subsection{Measuring the right thing: evaluating skill alone does not move us forward}
-!!X -> Y , Y -/> X
-enclosed domain, crystallized knowledge; priors and experience to game the system
-only way, is to optimize for flexibility
+
+\subsection{AI effect}
+
+\begin{flushleft}
+    By reducing down intelligence to the completion of a singular task, we make various mistakes.
+    - enclosing the domain, crystallized knowledge
+    - and so, we are looking at robustness not flexibility
+    -> AI effect
+    - affirming the consequent. what works for us humans doesnt work inversely
+\end{flushleft}
+
+\begin{flushleft}
+    [first sentence has too many commas?] [too much restating/rewording?]
+    No matter how complex the task at hand is, the moment we enclose domain, or in other words, when we simplify a specific task down to its bare bones, describing it through a series of metrics, we'll take all manners of shortcuts to achieve it, inadvertently hard-coding solutions into the system using the engineers' crystallized knowledge. With a system with some sense of generalization, incorporating more prior and experience serves as a way to game the system, increasing the task specific performance without having to achieve generality. Using terms we described previously, we are making the system more robust without increasing its flexibility.
+\end{flushleft}
+
+\begin{flushleft}
+    [I already used spectacularly in the previous subsection]
+    Consequently, when we see an AI performs spectacularly at solving a task previously thought as out of reach, something that we naively think requires intelligence, there is an outcry from collectives of people: "this isn't actually intelligent", and we move the goalpost to another yet more complex task. This phenomenon has been dubbed as the "AI effect" by McCorduck[citation to McCorduck]. When Deep Blue bested the reigning chess champion Kasparov in 1997, researchers where no closer to devising a way to characterize intelligence. After all, there were simply using search algorithms like [add at some point a citation to deep blue]. But there's another reason for this double standard, a fallacy in our line of thinking.
+\end{flushleft}
+
+\begin{flushleft}
+    [change citation to McCorduk, not Chollet]
+    This is why the goalposts keep moving: every time AI makes progress at some task, people feel dissatisfied and stop calling the achievement intelligent. It's a well known phenomenon that McCorduck called the "AI effect"\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\subsection{How psychometrics measures intelligence}
+
+\begin{flushleft}
+    A fundamental notion in psychometrics is that intelligence tests measure broad cognitive abilities, not skills. Importantly, an ability is an abstract concept, as opposed to directly measurable like a test score\cite{cholletMeasureIntelligence2019}. So to measure one, psychometrics uses broad batteries of test tasks rather than any single task, and analyzes the results with probabilistic models.
+\end{flushleft}
+
+\begin{flushleft}
+    Good intelligence tests also need to have reliability, validity, standardization and freedom from bias\cite{cholletMeasureIntelligence2019}. Reliability means precision, low in random errors. Validity means accuracy, as in correctly interpreting the score: for example, a 70/100 isn't actually mediocre, but requires high cognitive function. Standardization means the test is taken under the same conditions. Underlying all of this is the assumption that test-takers don't practice for intelligence tests.
+\end{flushleft}
+
+\subsection{AI benchmarks are not intelligence tests}
+
+\begin{flushleft}
+    Similarly, AI benchmarks are also using a battery of benchmarks, but they're really gameable: the tasks are known in advance to the developers of any test-taking system, who can straightforwardly solve the abstract form. In other words, they still aim at skill, a robust but not flexible system\cite{cholletMeasureIntelligence2019}. This happens as developers already know the tests and can abstract from them, practicing for that specific task or carrying pretraining parametric knowledge.
+\end{flushleft}
+
+\begin{flushleft}
+    Still, there's a lot we can take from psychometrics when it comes to ability assessment and test design, though some aspects may be discarded. A number of abilities that psychometric tests assess are crystallized, and instead we should focus on abilities that enable new skill acquisition\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\subsection{Skill is not intelligence}
+[The moment we enclose the domain etc. is a repeat, perhaps related to the previous section being to repetitive, we can keep some in the first part and the rest here?]
+
+\begin{flushleft}
+    By now the fallacy should be clear. Even if, from the human perspective, performing a task requires intelligence, implementing a solver for that task doesn't imply that the solver has any: what works for us humans doesn't work in reverse\cite{cholletMeasureIntelligence2019}. The moment we enclose the domain, the moment we set an objective, we'll take all manners of shortcuts to achieve it, hard-coding solutions into the system using the engineers' crystallized knowledge. If we want to measure intelligence, we have to look at the complete system, not at isolated pieces: you can't play 20 questions with nature and win.
+\end{flushleft}
+
+\begin{flushleft}
+    Deep Blue is the classic example. The assumption was that solving chess would require implementing general abilities, but chess doesn't require any of them\cite{cholletMeasureIntelligence2019}. The engineers had learned how to build a chess-playing AI, and neither this knowledge nor the AI they had built could generalize to anything other than similar board games. What was less obvious back then is that efforts to "solve" complex video games using modern machine learning methods still follow the same pattern.
+\end{flushleft}
+
+\begin{flushleft}
+    With a system with some sense of generalization, incorporating more priors and experience serves as a way to game the system: it increases task specific performance without having to achieve generality, without having to display the sort of general-purpose abilities that humans would rely on to acquire the same skill\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    The only way would be to somehow optimize for flexibility and generality, rather than solely for performance on any specific task\cite{cholletMeasureIntelligence2019}. This is the direction the rest of this thesis will follow.
+\end{flushleft}
+
+\draftmark{[REWRITE]}
+
+\section{Evaluating intelligence}
+
+\begin{flushleft}
+    Our next point is how to evaluate intelligence, but before discussing how to actually do that, we'll take a look at how we evaluate an AI's performance at completing well-defined specific tasks (what we refer to as robustness). Then we'll see what psychometrics can teach us, and why evaluating skill alone doesn't move us forward\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\subsection{How AI is evaluated today}
+
+\begin{flushleft}
+    Historically, these have been some of the most successful approaches at quantifying the performance of an AI system\cite{cholletMeasureIntelligence2019}:
+\end{flushleft}
+
+\begin{itemize}
+    \item Human review: having actual humans judging the system's response and scoring it, though it is rarely used in practice since it is quite expensive.
+    \item White-box analysis: inspecting the implementation of the system to determine its input-output response and score it.
+    \item Peer confrontation: having the system compete against either other AIs or humans.
+    \item Benchmarks: having the system produce outputs for a "test set" of inputs (or environments) for which the desired outcome is known, and score the response.
+\end{itemize}
+
+\begin{flushleft}
+    Benchmarks have proved to be particularly useful due to their characteristics: setting clear goals and adopting objective measures of performance that are shared across the research community\cite{cholletMeasureIntelligence2019}. However, heavily optimizing for some metrics has tradeoffs. For example, winners of Kaggle competitions are too specialized to be useful in real world environments.
+\end{flushleft}
+
+\begin{flushleft}
+    But there's a bigger problem. The AI focuses on how to achieve the highest performance score at completing the task at hand, while putting no conditions on how the system arrives at that performance\cite{cholletMeasureIntelligence2019}. As a result, the system performs spectacularly well at the one task it was set out to solve while not exhibiting any semblance of human intelligence which is ultimately what we are trying to achieve.
+\end{flushleft}
+
+\subsection{The AI effect}
+
+\begin{flushleft}
+    This is why the goalposts keep moving: every time AI makes progress at some task, people feel dissatisfied and stop calling the achievement intelligent. It's a well known phenomenon that McCorduck called the "AI effect"\cite{cholletMeasureIntelligence2019}. When a machine first beat the world chess champion, there was a chorus of critics saying "that's not thinking". As the saying goes, when we know how a machine does something "intelligent", it ceases to be regarded as intelligent. A human who beat the world chess champion would be regarded as highly bright. This is the same anthropocentric bias we discussed earlier: once we understand the mechanism behind a behavior, it stops looking intelligent to us.
+\end{flushleft}
+
+
+\begin{flushleft}
+    But there's a real reason behind the double standard. For a human, being very skillful at a specific task is only possible if they can efficiently acquire skills in general. No one is born knowing chess: the grandmaster had to use their general intelligence to develop that specific skill over their lifetime\cite{cholletMeasureIntelligence2019}. The same assumption does not apply to a non-human system, which can be built task-specific from the ground up, with no general ability underneath.
+\end{flushleft}
+
+\begin{flushleft}
+    So the AI effect confuses the process of intelligence with the artifact produced by it: the intelligence displayed by the researchers creating a chess program, and the resulting chess program itself\cite{cholletMeasureIntelligence2019}. Put differently, if intelligence lies in the process of acquiring skills, then there is no task X such that skill at X demonstrates intelligence, unless X is actually a meta-task, which involves skill-acquisition as a skill.
+\end{flushleft}
+
+
+\begin{flushleft}
+    Having said that, being very skillful at a specific task can be useful, but it fails at showing autonomy, dynamically adapting, etc.: a system that keeps working when its creator did not plan for it, or that can be repurposed without further human intervention\cite{cholletMeasureIntelligence2019}. If that's what we want, we need to find ways to evaluate robustness and flexibility in a cross-task setting, up to generality.
+\end{flushleft}
+
+\subsection{How psychometrics measures intelligence}
+
+\begin{flushleft}
+    A fundamental notion in psychometrics is that intelligence tests measure broad cognitive abilities, not skills. Importantly, an ability is an abstract concept, as opposed to directly measurable like a test score\cite{cholletMeasureIntelligence2019}. So to measure one, psychometrics uses broad batteries of test tasks rather than any single task, and analyzes the results with probabilistic models.
+\end{flushleft}
+
+\begin{flushleft}
+    Good intelligence tests also need to have reliability, validity, standardization and freedom from bias\cite{cholletMeasureIntelligence2019}. Reliability means precision, low in random errors. Validity means accuracy, as in correctly interpreting the score: for example, a 70/100 isn't actually mediocre, but requires high cognitive function. Standardization means the test is taken under the same conditions. Underlying all of this is the assumption that test-takers don't practice for intelligence tests.
+\end{flushleft}
+
+\subsection{AI benchmarks are not intelligence tests}
+
+\begin{flushleft}
+    Similarly, AI benchmarks are also using a battery of benchmarks, but they're really gameable: the tasks are known in advance to the developers of any test-taking system, who can straightforwardly solve the abstract form. In other words, they still aim at skill, a robust but not flexible system\cite{cholletMeasureIntelligence2019}. This happens as developers already know the tests and can abstract from them, practicing for that specific task or carrying pretraining parametric knowledge.
+\end{flushleft}
+
+\begin{flushleft}
+    Still, there's a lot we can take from psychometrics when it comes to ability assessment and test design, though some aspects may be discarded. A number of abilities that psychometric tests assess are crystallized, and instead we should focus on abilities that enable new skill acquisition\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\subsection{Skill is not intelligence}
+
+\begin{flushleft}
+    By now the fallacy should be clear. Even if, from the human perspective, performing a task requires intelligence, implementing a solver for that task doesn't imply that the solver has any: what works for us humans doesn't work in reverse\cite{cholletMeasureIntelligence2019}. The moment we enclose the domain, the moment we set an objective, we'll take all manners of shortcuts to achieve it, hard-coding solutions into the system using the engineers' crystallized knowledge. If we want to measure intelligence, we have to look at the complete system, not at isolated pieces: you can't play 20 questions with nature and win.
+\end{flushleft}
+
+\begin{flushleft}
+    Deep Blue is the classic example. The assumption was that solving chess would require implementing general abilities, but chess doesn't require any of them\cite{cholletMeasureIntelligence2019}. The engineers had learned how to build a chess-playing AI, and neither this knowledge nor the AI they had built could generalize to anything other than similar board games. What was less obvious back then is that efforts to "solve" complex video games using modern machine learning methods still follow the same pattern.
+\end{flushleft}
+
+\begin{flushleft}
+    With a system with some sense of generalization, incorporating more priors and experience serves as a way to game the system: it increases task specific performance without having to achieve generality, without having to display the sort of general-purpose abilities that humans would rely on to acquire the same skill\cite{cholletMeasureIntelligence2019}.
+\end{flushleft}
+
+\begin{flushleft}
+    The only way would be to somehow optimize for flexibility and generality, rather than solely for performance on any specific task\cite{cholletMeasureIntelligence2019}. This is the direction the rest of this thesis will follow.
+\end{flushleft}
 
 \section{Discussion}
 
